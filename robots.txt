@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leplee.github.io/triglav-wiki/sitemap.xml

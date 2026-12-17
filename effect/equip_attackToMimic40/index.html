@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" data-route="effect/equip_attackToMimic40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<script>(function(){var b=document.querySelector("base");b.setAttribute("href",b.href);var r=document.documentElement.getAttribute("data-route");if(r||location.hash)history.replaceState(null,"",b.href+(location.hash||"#/"+r));})();</script>
+<title>При атаке есть 40% шанс призвать мимика. — Triglav вики</title>
+<meta name="description" content="When attacking, 40% chance to summon a Mimic. Шаблон: When attacking, {0:0}% chance to summon a Mimic. Цепочка компонентов Компонент Параметры…">
+<link rel="canonical" href="https://leplee.github.io/triglav-wiki/effect/equip_attackToMimic40/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triglav вики">
+<meta property="og:title" content="При атаке есть 40% шанс призвать мимика.">
+<meta property="og:description" content="When attacking, 40% chance to summon a Mimic. Шаблон: When attacking, {0:0}% chance to summon a Mimic. Цепочка компонентов Компонент Параметры…">
+<meta property="og:url" content="https://leplee.github.io/triglav-wiki/effect/equip_attackToMimic40/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map/map.css?v=9">
+<link rel="stylesheet" href="tools/tools.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-h="#/">Triglav <span>вики</span></a>
+  <nav id="nav">
+    <a href="mechanics/" data-h="#/mechanics">Механики</a>
+    <a href="classes/" data-h="#/classes">Классы</a>
+    <a href="items/" data-h="#/items">Предметы</a>
+    <a href="enemies/" data-h="#/enemies">Монстры</a>
+    <a href="floors/" data-h="#/floors">Локации</a>
+    <a href="map/" data-h="#/map">Карта</a>
+    <a href="effects/" data-h="#/effects">Эффекты</a>
+    <a href="drops/" data-h="#/drops">Дроп-листы</a>
+    <a href="events/" data-h="#/events">События</a>
+    <a href="dps/" data-h="#/dps">DPS оружия</a>
+    <a href="gear/" data-h="#/gear">Эффективность</a>
+    <a href="about/" data-h="#/about">О вики</a>
+  </nav>
+  <input id="q" type="search" placeholder="Поиск: предмет, монстр, этаж…" autocomplete="off">
+  <div id="qres" class="qres" hidden></div>
+</header>
+<script>document.querySelectorAll("header [data-h]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-h"))});</script>
+<main id="app"><h1>При атаке есть 40% шанс призвать мимика.</h1><div class="sub">equip_attackToMimic40</div><h2>Описание</h2><p>При атаке есть 40% шанс призвать мимика.</p><p class="muted">When attacking, 40% chance to summon a Mimic.</p><p class="small muted">Шаблон: <code>When attacking, {0:0}% chance to summon a Mimic.</code></p><h3>Цепочка компонентов</h3><table><tr><th class=nosort>Компонент</th><th class=nosort>Параметры</th></tr><tr><td><code>Equip_Proc_Attack</code></td><td class="small">procPercent = <b>40</b>, procType = <b>Attacking</b>, attackType = <b>Normal</b></td></tr><tr><td><code>SubProc_DirectLongRangeAttack</code></td><td class="small">range = <b>250</b>, targetCountMax = <b>1</b>, damageAmp = <b>1.2</b>, isExceptPlayerTarget = <b>false</b>, isSpecialAttack = <b>false</b></td></tr></table><h2>Предметы с эффектом (1)</h2><div id="tncwysm7i8f"></div></main>
+<footer>Данные извлечены из Triglav 1.8.914 (Android). Числа — как в файлах игры; интерпретации помечены.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+<script src="map/mapdata.js?v=9"></script>
+<script src="map/texts.js?v=9"></script>
+<script src="map/itemtexts.js?v=9"></script>
+<script src="map/world.js?v=9"></script>
+<script src="map/map.js?v=9"></script>
+<script src="tools/engine.js"></script>
+<script src="tools/tools.js"></script>
+</body>
+</html>

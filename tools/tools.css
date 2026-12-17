@@ -1,0 +1,26 @@
+/* Инструменты игрока (#/dps, #/gear) */
+.tg-panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.tg-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:14px}
+.tg-panel select,.tg-panel input[type=number],.filters input[type=number]{padding:5px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);max-width:100%}
+.tg-num{width:72px}
+.tg-wide{max-width:520px}
+.tg-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:6px 14px;margin:8px 0}
+.tg-slot{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;font-size:13px}
+.tg-slot>span{color:var(--muted)}
+.tg-slot select{width:100%;min-width:0}
+.tg-pup summary{cursor:pointer;color:var(--muted);font-size:14px;margin:4px 0}
+.tg-target{border-top:1px solid var(--line);padding-top:8px}
+.tg-big{font-size:26px;font-weight:700;color:var(--accent);line-height:1.2;margin:4px 0 10px}
+.tg-big span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.tg-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.tg-break{margin:8px 0 14px}
+.tg-break tr.tg-total td{border-top:2px solid var(--line);background:var(--panel)}
+.tg-how{margin:26px 0 10px}
+.tg-how summary{cursor:pointer;color:var(--accent);font-size:16px;margin-bottom:8px}
+.tg-how ul{margin:6px 0 0 18px;padding:0}
+.tg-tabs{display:flex;gap:4px;margin:26px 0 8px;border-bottom:1px solid var(--line)}
+.tg-tabs a{padding:6px 14px;border-radius:6px 6px 0 0;color:var(--text);border:1px solid transparent;border-bottom:none}
+.tg-tabs a.on{background:var(--panel2);border-color:var(--line);color:var(--accent);text-decoration:none}
+button.tg-slotbtn.on{border-color:var(--accent);color:var(--accent)}
+td button{padding:3px 8px;font-size:12px}
+@media (max-width:900px){.tg-slots{grid-template-columns:1fr}.tg-slot{grid-template-columns:90px 1fr auto}}

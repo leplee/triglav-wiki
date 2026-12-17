@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru" data-route="mechanics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<script>(function(){var b=document.querySelector("base");b.setAttribute("href",b.href);var r=document.documentElement.getAttribute("data-route");if(r||location.hash)history.replaceState(null,"",b.href+(location.hash||"#/"+r));})();</script>
+<title>Механики — Triglav вики</title>
+<meta name="description" content="Восстановлено по коду игры (класс Judgement, CommonStats, FloatParameterSet, ItemDropController ). Урон урон = Random(STR / 2, STR) + DMG // DMG — урон…">
+<link rel="canonical" href="https://leplee.github.io/triglav-wiki/mechanics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triglav вики">
+<meta property="og:title" content="Механики">
+<meta property="og:description" content="Восстановлено по коду игры (класс Judgement, CommonStats, FloatParameterSet, ItemDropController ). Урон урон = Random(STR / 2, STR) + DMG // DMG — урон…">
+<meta property="og:url" content="https://leplee.github.io/triglav-wiki/mechanics/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map/map.css?v=9">
+<link rel="stylesheet" href="tools/tools.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-h="#/">Triglav <span>вики</span></a>
+  <nav id="nav">
+    <a href="mechanics/" data-h="#/mechanics">Механики</a>
+    <a href="classes/" data-h="#/classes">Классы</a>
+    <a href="items/" data-h="#/items">Предметы</a>
+    <a href="enemies/" data-h="#/enemies">Монстры</a>
+    <a href="floors/" data-h="#/floors">Локации</a>
+    <a href="map/" data-h="#/map">Карта</a>
+    <a href="effects/" data-h="#/effects">Эффекты</a>
+    <a href="drops/" data-h="#/drops">Дроп-листы</a>
+    <a href="events/" data-h="#/events">События</a>
+    <a href="dps/" data-h="#/dps">DPS оружия</a>
+    <a href="gear/" data-h="#/gear">Эффективность</a>
+    <a href="about/" data-h="#/about">О вики</a>
+  </nav>
+  <input id="q" type="search" placeholder="Поиск: предмет, монстр, этаж…" autocomplete="off">
+  <div id="qres" class="qres" hidden></div>
+</header>
+<script>document.querySelectorAll("header [data-h]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-h"))});</script>
+<main id="app">
+<h1>Механики</h1>
+<p class="sub">Восстановлено по коду игры (класс <code>Judgement</code>, <code>CommonStats</code>, <code>FloatParameterSet</code>, <code>ItemDropController</code>).</p>
+<h2>Урон</h2>
+<div class="formula">урон = Random(STR / 2, STR) + DMG            // DMG — урон оружия (мин.–макс.)
+если спецатака:  урон = урон × specialDamageAmp
+снижение = max(0, DEF цели − DEX атакующего)
+итог = max(1, урон − снижение)</div>
+<ul>
+<li><b>Промахов нет.</b> Каждая атака наносит хотя бы 1 урона.</li>
+<li><b>Ловкость (DEX)</b> не даёт уклонения — она «пробивает» защиту цели: каждая единица DEX отменяет единицу DEF противника.</li>
+<li>После расчёта срабатывают эффекты предметов (поглощение урона, доп. атаки и т.п.), затем урон ограничивается оставшимся HP цели.</li>
+<li>За убийство атакующий получает <b>опыт</b>, равный параметру experience цели (с учётом бонусов к опыту).</li>
+</ul>
+<h2>Вампиризм и отражение</h2>
+<div class="formula">отражено = max(0, RFL цели × итог − max(0, DEF атакующего − DEX цели))
+изменение HP атакующего = LCH атакующего × итог − отражено</div>
+<p>Вампиризм (leech) — доля нанесённого урона, возвращаемая в HP. Отражение (reflect) — доля урона, возвращаемая атакующему; от неё защищает собственная DEF атакующего (снова за вычетом DEX цели). Значения в предметах заданы долями: 0.03 = 3%.</p>
+<h2>Рост характеристик предметов</h2>
+<p>У части предметов есть поля вида <code>strength_killOn = 40</code>, <code>strength_killOn_killMax = 120</code> (или <code>_expOn</code> / <code>_expOn_expMax</code>). Код считает бонус так:</p>
+<div class="formula">бонус = value × clamp(счётчик / (value × max), 0, 1)
+       = +1 за каждые «max» убийств (или опыта), но не больше value</div>
+<p>То есть характеристика растёт линейно и достигает полного значения после <b>|value × max|</b> убийств/опыта. Отрицательные значения работают так же (штраф нарастает). <span class="muted">Счётчик — накопленные убийства или опыт персонажа (EncedLong в статах).</span></p>
+<h2>Усиление (Boost) монстров</h2>
+<div class="formula">характеристика = база × (100 + rate × L) / 100</div>
+<p>L — уровень усиления (Boost Level) монстра. У каждого монстра свои <code>boostupRate</code> для STR, DMG, DEF, DEX, VIT, вампиризма, отражения, скорости, опыта; время атаки уменьшается по той же схеме. Уровень усиления растёт в «мульти-этаже» (бесконечный цикл floor43c) после побед над боссами, а некоторые спавнеры задают его напрямую.</p>
+<h2>Выпадение предметов</h2>
+<div class="formula">1. лист выбирается случайно пропорционально весу (weight)
+2. Random × 100 ≤ notEmptyWeight  → что-то выпадает, иначе пусто
+3. из листа берётся случайная строка (повторы строки = больший шанс)</div>
+<p>Строка <code>gold,a,b</code> означает золото от a до b. Помимо собственного листа монстр может использовать «общий дроп» локации (флаг isUseCommonDrop), а во время событий подключаются сезонные листы (CARD_*).</p>
+<h2>Параметры персонажа</h2>
+<table><tr><th class=nosort>Параметр</th><th class=nosort>Смысл</th></tr>
+<tr><td>STR (Сила)</td><td>Базовый урон: случайно от STR/2 до STR.</td></tr>
+<tr><td>DMG</td><td>Урон оружия, прибавляется к броску силы.</td></tr>
+<tr><td>DEF (Защита)</td><td>Вычитается из входящего урона (за вычетом DEX атакующего).</td></tr>
+<tr><td>DEX (Ловкость)</td><td>Игнорирует столько же DEF цели.</td></tr>
+<tr><td>VIT (Живучесть)</td><td>Запас здоровья.</td></tr>
+<tr><td>Attack Time</td><td>Интервал между атаками (меньше — чаще). У мечника 18, топорщика 25, кинжальщика 10.</td></tr>
+<tr><td>Special</td><td>Перезарядка спецатаки (у всех классов 720). Отрицательные бонусы в предметах её сокращают.</td></tr>
+<tr><td>Range</td><td>Дальность атаки.</td></tr>
+<tr><td>Speed</td><td>Скорость передвижения.</td></tr>
+<tr><td>Missile</td><td>Количество снарядов.</td></tr>
+</table></main>
+<footer>Данные извлечены из Triglav 1.8.914 (Android). Числа — как в файлах игры; интерпретации помечены.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+<script src="map/mapdata.js?v=9"></script>
+<script src="map/texts.js?v=9"></script>
+<script src="map/itemtexts.js?v=9"></script>
+<script src="map/world.js?v=9"></script>
+<script src="map/map.js?v=9"></script>
+<script src="tools/engine.js"></script>
+<script src="tools/tools.js"></script>
+</body>
+</html>

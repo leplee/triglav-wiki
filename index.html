@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-route="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="./">
+<script>(function(){var b=document.querySelector("base");b.setAttribute("href",b.href);var r=document.documentElement.getAttribute("data-route");if(r||location.hash)history.replaceState(null,"",b.href+(location.hash||"#/"+r));})();</script>
+<title>Triglav вики — характеристики, предметы, монстры, карта</title>
+<meta name="description" content="Вики, собранная из файлов игры (версия 1.8.914). Все цифры взяты из данных и кода игры. Механики Формула урона, ловкость против защиты, вампиризм и…">
+<link rel="canonical" href="https://leplee.github.io/triglav-wiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triglav вики">
+<meta property="og:title" content="Triglav — вики">
+<meta property="og:description" content="Вики, собранная из файлов игры (версия 1.8.914). Все цифры взяты из данных и кода игры. Механики Формула урона, ловкость против защиты, вампиризм и…">
+<meta property="og:url" content="https://leplee.github.io/triglav-wiki/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map/map.css?v=9">
+<link rel="stylesheet" href="tools/tools.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-h="#/">Triglav <span>вики</span></a>
+  <nav id="nav">
+    <a href="mechanics/" data-h="#/mechanics">Механики</a>
+    <a href="classes/" data-h="#/classes">Классы</a>
+    <a href="items/" data-h="#/items">Предметы</a>
+    <a href="enemies/" data-h="#/enemies">Монстры</a>
+    <a href="floors/" data-h="#/floors">Локации</a>
+    <a href="map/" data-h="#/map">Карта</a>
+    <a href="effects/" data-h="#/effects">Эффекты</a>
+    <a href="drops/" data-h="#/drops">Дроп-листы</a>
+    <a href="events/" data-h="#/events">События</a>
+    <a href="dps/" data-h="#/dps">DPS оружия</a>
+    <a href="gear/" data-h="#/gear">Эффективность</a>
+    <a href="about/" data-h="#/about">О вики</a>
+  </nav>
+  <input id="q" type="search" placeholder="Поиск: предмет, монстр, этаж…" autocomplete="off">
+  <div id="qres" class="qres" hidden></div>
+</header>
+<script>document.querySelectorAll("header [data-h]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-h"))});</script>
+<main id="app"><h1>Triglav — вики</h1>
+  <p class="sub">Вики, собранная из файлов игры (версия 1.8.914). Все цифры взяты из данных и кода игры.</p>
+  <div class="grid">
+    <a class="card" href="mechanics/"><h3>Механики</h3><span class="muted">Формула урона, ловкость против защиты, вампиризм и отражение, рост предметов, усиление монстров, шансы дропа.</span></a>
+    <a class="card" href="classes/"><h3>Классы</h3><span class="muted">Мечник, Секироносец, Кинжальщик: базовые параметры и слоты экипировки.</span></a>
+    <a class="card" href="items/"><h3>Предметы · 3017</h3><span class="muted">Оружие, броня, кольца, куклы, расходники. Характеристики по классам, эффекты, где найти.</span></a>
+    <a class="card" href="enemies/"><h3>Монстры · 283</h3><span class="muted">Характеристики, способности, дроп, где встречаются. Боссов: 140.</span></a>
+    <a class="card" href="floors/"><h3>Локации · 112</h3><span class="muted">Этажи башни, подземный мир, луга. Монстры, сундуки, торговцы, переходы.</span></a>
+    <a class="card" href="effects/"><h3>Эффекты предметов · 115</h3><span class="muted">Особые свойства экипировки: вампиризм, снаряды, баффы за убийства…</span></a>
+    <a class="card" href="drops/"><h3>Дроп-листы · 253</h3><span class="muted">Таблицы выпадения с вероятностями и тем, кто их использует.</span></a>
+    <a class="card" href="events/"><h3>События</h3><span class="muted">Сезонные события (Рождество, Хэллоуин, Новый год…) и их награды.</span></a>
+  </div></main>
+<footer>Данные извлечены из Triglav 1.8.914 (Android). Числа — как в файлах игры; интерпретации помечены.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+<script src="map/mapdata.js?v=9"></script>
+<script src="map/texts.js?v=9"></script>
+<script src="map/itemtexts.js?v=9"></script>
+<script src="map/world.js?v=9"></script>
+<script src="map/map.js?v=9"></script>
+<script src="tools/engine.js"></script>
+<script src="tools/tools.js"></script>
+</body>
+</html>

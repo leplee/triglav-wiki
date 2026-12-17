@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" data-route="classes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<script>(function(){var b=document.querySelector("base");b.setAttribute("href",b.href);var r=document.documentElement.getAttribute("data-route");if(r||location.hash)history.replaceState(null,"",b.href+(location.hash||"#/"+r));})();</script>
+<title>Классы — Triglav вики</title>
+<meta name="description" content="Константы из классов SwordMasterInitial / AxeMasterInitial / DaggerMasterInitial. Базовые параметры Параметр Sword Master Axe Master Dagger Master Сила 6 8…">
+<link rel="canonical" href="https://leplee.github.io/triglav-wiki/classes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triglav вики">
+<meta property="og:title" content="Классы">
+<meta property="og:description" content="Константы из классов SwordMasterInitial / AxeMasterInitial / DaggerMasterInitial. Базовые параметры Параметр Sword Master Axe Master Dagger Master Сила 6 8…">
+<meta property="og:url" content="https://leplee.github.io/triglav-wiki/classes/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map/map.css?v=9">
+<link rel="stylesheet" href="tools/tools.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-h="#/">Triglav <span>вики</span></a>
+  <nav id="nav">
+    <a href="mechanics/" data-h="#/mechanics">Механики</a>
+    <a href="classes/" data-h="#/classes">Классы</a>
+    <a href="items/" data-h="#/items">Предметы</a>
+    <a href="enemies/" data-h="#/enemies">Монстры</a>
+    <a href="floors/" data-h="#/floors">Локации</a>
+    <a href="map/" data-h="#/map">Карта</a>
+    <a href="effects/" data-h="#/effects">Эффекты</a>
+    <a href="drops/" data-h="#/drops">Дроп-листы</a>
+    <a href="events/" data-h="#/events">События</a>
+    <a href="dps/" data-h="#/dps">DPS оружия</a>
+    <a href="gear/" data-h="#/gear">Эффективность</a>
+    <a href="about/" data-h="#/about">О вики</a>
+  </nav>
+  <input id="q" type="search" placeholder="Поиск: предмет, монстр, этаж…" autocomplete="off">
+  <div id="qres" class="qres" hidden></div>
+</header>
+<script>document.querySelectorAll("header [data-h]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-h"))});</script>
+<main id="app"><h1>Классы</h1><p class='sub'>Константы из классов SwordMasterInitial / AxeMasterInitial / DaggerMasterInitial.</p><h2>Базовые параметры</h2><table><tr><th class=nosort>Параметр</th><th class='n nosort'>Sword Master</th><th class='n nosort'>Axe Master</th><th class='n nosort'>Dagger Master</th></tr><tr><td>Сила</td><td class=n>6</td><td class=n>8</td><td class=n>4</td></tr><tr><td>Ловкость</td><td class=n>6</td><td class=n>4</td><td class=n>8</td></tr><tr><td>Живучесть (HP)</td><td class=n>100</td><td class=n>120</td><td class=n>80</td></tr><tr><td>Удача</td><td class=n>1</td><td class=n>1</td><td class=n>1</td></tr><tr><td>Скорость бега</td><td class=n>5.7</td><td class=n>5.4</td><td class=n>6</td></tr><tr><td>Радиус обзора</td><td class=n>420</td><td class=n>256</td><td class=n>420</td></tr><tr><td>Дальность атаки</td><td class=n>42</td><td class=n>48</td><td class=n>40</td></tr><tr><td>Время атаки</td><td class=n>18</td><td class=n>25</td><td class=n>10</td></tr><tr><td>Спецатака (перезарядка)</td><td class=n>720</td><td class=n>720</td><td class=n>720</td></tr><tr><td>Заряд спецатаки</td><td class=n>1</td><td class=n>1</td><td class=n>1</td></tr><tr><td>Множитель дальности спецатаки</td><td class=n>3</td><td class=n>3</td><td class=n>2</td></tr><tr><td>Множитель урона спецатаки</td><td class=n>1.5</td><td class=n>3</td><td class=n>3</td></tr><tr><td>Скорость лечения</td><td class=n>15</td><td class=n>15</td><td class=n>15</td></tr><tr><td>Снаряды</td><td class=n>1</td><td class=n>1</td><td class=n>1</td></tr></table><h2>Слоты экипировки</h2><p class='small muted'>Сколько предметов каждого типа можно надеть одновременно (0 — тип недоступен классу).</p><table><tr><th class=nosort>Тип</th><th class='n nosort'>Sword Master</th><th class='n nosort'>Axe Master</th><th class='n nosort'>Dagger Master</th></tr><tr><td>Кукла</td><td class="n ">8</td><td class="n ">8</td><td class="n ">8</td></tr><tr><td>Зелье/расходник</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr><tr><td>Кольцо</td><td class="n ">2</td><td class="n ">2</td><td class="n ">2</td></tr><tr><td>Броня</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr><tr><td>Шлем</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr><tr><td>Перчатки</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr><tr><td>Сапоги</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr><tr><td>Меч</td><td class="n ">1</td><td class="n muted">0</td><td class="n muted">0</td></tr><tr><td>Щит</td><td class="n ">1</td><td class="n muted">0</td><td class="n muted">0</td></tr><tr><td>Топор</td><td class="n muted">0</td><td class="n ">1</td><td class="n muted">0</td></tr><tr><td>Мантия</td><td class="n muted">0</td><td class="n ">1</td><td class="n muted">0</td></tr><tr><td>Кинжал</td><td class="n muted">0</td><td class="n muted">0</td><td class="n ">2</td></tr><tr><td>Свежесть</td><td class="n ">1</td><td class="n ">1</td><td class="n ">1</td></tr></table><div class="note">Мечник носит меч + щит, Секироносец — топор + мантию, Кинжальщик — два кинжала. У многих предметов характеристики различаются в зависимости от класса — смотрите вкладки на странице предмета.</div></main>
+<footer>Данные извлечены из Triglav 1.8.914 (Android). Числа — как в файлах игры; интерпретации помечены.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+<script src="map/mapdata.js?v=9"></script>
+<script src="map/texts.js?v=9"></script>
+<script src="map/itemtexts.js?v=9"></script>
+<script src="map/world.js?v=9"></script>
+<script src="map/map.js?v=9"></script>
+<script src="tools/engine.js"></script>
+<script src="tools/tools.js"></script>
+</body>
+</html>
